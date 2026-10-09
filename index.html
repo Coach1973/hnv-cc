@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>楊博士｜一滴水裡的細胞能量學</title>
+<meta name="description" content="楊博士與漢諾威研發團隊：常溫石墨烯物理降氘技術，讓低氘水走進一般家庭。">
+<meta property="og:image" content="img/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abyss:#0A1A2F; --abyss-2:#0d2139; --graphite:#1C2230; --ice:#4FC3E8; --ice-soft:#9fdcf0;
+  --gold:#C8A96A; --gold-soft:#e3cf9f; --mist:#F2F6FA; --mist-2:#e4ebf2;
+  --t1:#F2F6FA; --t2:#a9bccd; --t3:#6f8499;
+  --ink:#13202f; --ink2:#4a5b6c;
+  --line:rgba(242,246,250,.12); --line-ink:#d3dde7;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{font-size:20px}
+body{font-family:var(--sans);font-size:1rem;background:var(--abyss);color:var(--t1);line-height:1.85;font-weight:400;letter-spacing:.02em}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#111;padding:8px 14px;z-index:99}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.todo{display:inline-block;font-family:var(--mono);font-size:max(20px,.78em);color:var(--gold);border:1px dashed rgba(200,169,106,.6);padding:0 .5em;border-radius:3px;letter-spacing:0}
+.light .todo{color:#8a6a2a;border-color:#c7a865}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(10,26,47,.88);backdrop-filter:blur(12px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.1rem;letter-spacing:.18em;text-decoration:none;display:flex;align-items:baseline;gap:.8em}
+.brand small{font-family:var(--mono);font-size:1rem;letter-spacing:.2em;color:var(--gold);font-weight:400}
+.nav ul{list-style:none;display:flex;gap:clamp(14px,2.2vw,30px)}
+.nav ul a{text-decoration:none;font-size:1rem;color:var(--t2);transition:color .15s}
+.nav ul a:hover{color:var(--t1)}
+@media(max-width:1180px){.nav ul{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;z-index:-2;transform:scale(1.04);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.1) translate(-1.5%,1%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,26,47,.96) 0%,rgba(10,26,47,.78) 34%,rgba(10,26,47,.1) 66%),linear-gradient(0deg,var(--abyss) 0%,transparent 30%)}
+.hero .wrap{width:100%;padding-bottom:clamp(64px,10vh,120px);padding-top:120px}
+.kicker{font-family:var(--mono);font-size:1rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.kicker::before{content:"";width:36px;height:1px;background:currentColor}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,6.4vw,5.2rem);line-height:1.08;letter-spacing:-.01em;margin:28px 0 30px;max-width:9.5em}
+.hero h1 b{font-weight:900;color:var(--ice)}
+.hero .lede{max-width:34em;color:var(--t2);font-size:clamp(1rem,1.3vw,1.12rem)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;text-decoration:none;font-weight:500;font-size:1rem;letter-spacing:.06em;border:1px solid var(--line);transition:background .2s,color .2s,border-color .2s,transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1a1408}
+.btn.gold:hover{background:var(--gold-soft)}
+.btn.ghost:hover{border-color:var(--t1)}
+.btn .ar{font-family:var(--mono)}
+.hero-meta{position:absolute;right:clamp(20px,4vw,48px);bottom:clamp(64px,10vh,120px);text-align:right;font-family:var(--mono);font-size:1rem;color:var(--t2);letter-spacing:.14em;line-height:2}
+.hero-meta span{color:var(--ice)}
+@media(max-width:760px){.hero-meta{display:none}.hero::after{background:linear-gradient(0deg,rgba(10,26,47,.98) 20%,rgba(10,26,47,.55) 70%,rgba(10,26,47,.35))}}
+
+/* ---------- ticker stats ---------- */
+.ledger{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--abyss)}
+.ledger .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.ledger .cell{padding:40px 24px 36px;border-left:1px solid var(--line)}
+.ledger .cell:first-child{border-left:0;padding-left:0}
+.ledger .v{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1;font-variant-numeric:tabular-nums;color:var(--t1)}
+.ledger .v u{text-decoration:none;font-family:var(--mono);font-size:max(20px,.32em);color:var(--gold);margin-left:.4em;letter-spacing:.1em;vertical-align:.6em}
+.ledger p{margin-top:14px;color:var(--t2);font-size:1rem;line-height:1.6}
+.ledger .src{display:block;font-family:var(--mono);font-size:1rem;color:var(--t3);margin-top:6px;letter-spacing:.06em}
+@media(max-width:860px){.ledger .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ledger .cell{padding:28px 0 26px 16px}.ledger .v{font-size:2rem}.ledger .cell:nth-child(3){border-left:0;padding-left:0}.ledger .cell{border-top:1px solid var(--line)}.ledger .cell:nth-child(-n+2){border-top:0}}
+
+/* ---------- section chrome ---------- */
+section{position:relative}
+.sec{padding:clamp(96px,13vw,168px) 0}
+.chap{display:grid;grid-template-columns:190px 1fr;gap:32px;margin-bottom:clamp(48px,6vw,80px)}
+.chap .no{white-space:nowrap;font-family:var(--mono);font-size:1rem;color:var(--gold);letter-spacing:.2em;padding-top:.9em;border-top:1px solid var(--gold)}
+.chap h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.18;letter-spacing:-.005em}
+.chap h2 em{font-style:normal;color:var(--ice)}
+.chap p{color:var(--t2);max-width:38em;margin-top:20px;font-size:1.02rem}
+@media(max-width:700px){.chap{grid-template-columns:1fr;gap:16px}.chap .no{width:80px}}
+.light{background:var(--mist);color:var(--ink)}
+.light .chap p{color:var(--ink2)}
+.light .chap h2 em{color:#167da0}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 01 isotopes ---------- */
+.iso-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,5vw,72px);align-items:center}
+.iso-fig{position:relative}
+.iso-fig img{width:100%;aspect-ratio:1;object-fit:cover}
+.iso-fig figcaption{font-family:var(--mono);font-size:1rem;color:var(--ink2);margin-top:12px;letter-spacing:.08em}
+.iso-table{border-top:1px solid var(--ink)}
+.iso-row{display:grid;grid-template-columns:110px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line-ink);align-items:start}
+.iso-row .sym{font-family:var(--serif);font-size:3.4rem;line-height:.9;font-weight:300}
+.iso-row .sym sup{font-family:var(--mono);font-size:max(20px,.3em);vertical-align:2.2em;margin-right:2px;color:var(--ink2)}
+.iso-row h3{font-family:var(--serif);font-weight:700;font-size:1.18rem}
+.iso-row h3 span{font-family:var(--mono);font-weight:400;font-size:1rem;color:var(--ink2);margin-left:10px;letter-spacing:.08em}
+.iso-row p{color:var(--ink2);font-size:1rem;margin-top:4px}
+.iso-row.key{background:linear-gradient(90deg,rgba(200,169,106,.16),transparent 80%);margin:0 -20px;padding-left:20px;padding-right:20px}
+.iso-row.key .sym{color:#9a7a36;font-weight:500}
+.def{margin-top:28px;font-family:var(--serif);font-size:1.15rem;line-height:1.7}
+.def b{font-family:var(--mono);font-weight:500;background:var(--ink);color:var(--mist);padding:1px 8px;margin:0 2px}
+@media(max-width:860px){.iso-grid{grid-template-columns:1fr}.iso-row{grid-template-columns:80px 1fr}}
+
+/* ---------- 02 motor ---------- */
+.motor{background:#06111f;overflow:hidden}
+.motor-bg{position:absolute;inset:0;background:url(img/motor.webp) center/cover;opacity:.3;mask-image:linear-gradient(90deg,transparent 0%,#000 45%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%)}
+.motor .wrap{position:relative}
+.rpm{display:grid;grid-template-columns:auto auto 1fr;gap:clamp(18px,3vw,40px);align-items:end;margin-bottom:72px}
+.rpm .n{font-family:var(--serif);font-weight:300;font-size:clamp(3rem,8.5vw,7rem);line-height:.9;font-variant-numeric:tabular-nums}
+.rpm .n.hi{color:var(--ice)}
+.rpm .n.lo{color:var(--gold)}
+.rpm .lab{font-family:var(--mono);font-size:1rem;color:var(--t2);letter-spacing:.14em;margin-top:12px}
+.rpm .arrow{font-family:var(--mono);color:var(--t3);font-size:1.6rem;padding-bottom:3.2rem}
+.chain{list-style:none;counter-reset:c;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);max-width:1100px}
+.chain li{counter-increment:c;padding:22px 18px 0 0;position:relative}
+.chain li::before{content:counter(c,decimal-leading-zero);font-family:var(--mono);font-size:1rem;color:var(--gold);display:block;margin-bottom:10px;letter-spacing:.12em}
+.chain li::after{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--ice)}
+.chain li:last-child::after{background:var(--gold)}
+.chain b{display:block;font-family:var(--serif);font-weight:700;font-size:1.05rem;margin-bottom:6px}
+.chain span{color:var(--t2);font-size:1rem;line-height:1.7;display:block}
+.hvd{display:grid;grid-template-columns:1fr 1fr;margin-top:80px;border:1px solid var(--line);max-width:900px}
+.hvd div{padding:30px 32px}
+.hvd div+div{border-left:1px solid var(--line);background:rgba(79,195,232,.06)}
+.hvd .t{font-family:var(--mono);font-size:1rem;letter-spacing:.16em;color:var(--t3)}
+.hvd h3{font-family:var(--serif);font-size:1.5rem;font-weight:500;margin:8px 0}
+.hvd div+div h3{color:var(--ice)}
+.hvd p{color:var(--t2);font-size:1rem}
+.fine{font-size:1rem;color:var(--t3);margin-top:22px;max-width:60em;line-height:1.7}
+@media(max-width:900px){.chain{grid-template-columns:1fr;gap:4px}.chain li{padding:18px 0 18px 26px;border-left:1px solid var(--line)}.chain li::after{left:-4px;top:24px}.hvd{grid-template-columns:1fr}.hvd div+div{border-left:0;border-top:1px solid var(--line)}.rpm{grid-template-columns:1fr}.rpm .arrow{display:none}}
+
+/* ---------- 03 tech ---------- */
+.tech-hero{display:grid;grid-template-columns:7fr 5fr;gap:0;align-items:stretch;margin-bottom:clamp(64px,8vw,104px);border:1px solid var(--line)}
+.tech-hero img{width:100%;height:100%;object-fit:cover;min-height:340px}
+.sim{position:relative;background:#050e1a;display:flex;flex-direction:column}
+.sim canvas{width:100%;flex:1;min-height:300px;display:block}
+.sim .cap{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:1rem;letter-spacing:.08em;color:var(--t2)}
+.sim .cap i{font-style:normal;display:inline-flex;align-items:center;gap:7px}
+.sim .cap i::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ice)}
+.sim .cap i.d::before{background:var(--gold);width:11px;height:11px}
+.sim .tag{position:absolute;top:14px;left:18px;font-family:var(--mono);font-size:1rem;color:var(--ice);letter-spacing:.2em}
+@media(max-width:900px){.tech-hero{grid-template-columns:1fr}}
+.cmp{width:100%;border-collapse:collapse;font-size:1rem}
+.cmp caption{text-align:left;font-family:var(--mono);font-size:1rem;letter-spacing:.16em;color:var(--t3);padding-bottom:16px}
+.cmp th,.cmp td{text-align:left;padding:20px 22px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-weight:500;font-size:1rem;color:var(--t2);border-bottom:1px solid var(--t2)}
+.cmp thead th.us{color:var(--ice)}
+.cmp tbody th{font-family:var(--serif);font-weight:700;width:18%;white-space:nowrap}
+.cmp td{color:var(--t2)}
+.cmp td.us{color:var(--t1);background:rgba(79,195,232,.06)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:72px;border-top:1px solid var(--line)}
+.pillars div{padding:32px 32px 0 0}
+.pillars div+div{padding-left:32px;border-left:1px solid var(--line)}
+.pillars .k{font-family:var(--mono);font-size:1rem;color:var(--gold);letter-spacing:.18em}
+.pillars h3{font-family:var(--serif);font-size:1.3rem;font-weight:500;margin:10px 0}
+.pillars p{color:var(--t2);font-size:1rem}
+@media(max-width:860px){.pillars{grid-template-columns:1fr}.pillars div,.pillars div+div{padding:28px 0;border-left:0;border-bottom:1px solid var(--line)}}
+
+/* ---------- 04 qishan (full bleed) ---------- */
+.qishan{min-height:92svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.qishan>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.qishan::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,26,47,.97) 8%,rgba(10,26,47,.55) 48%,rgba(10,26,47,.05) 80%)}
+.qishan .wrap{width:100%;padding-bottom:clamp(56px,8vw,96px)}
+.qishan .chap{margin-bottom:40px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(242,246,250,.3)}
+.facts div{padding:22px 22px 0 0}
+.facts b{display:block;font-family:var(--serif);font-weight:500;font-size:1.12rem}
+.facts span{font-size:1rem;color:var(--t2)}
+.minerals{font-family:var(--mono);letter-spacing:.1em;color:var(--gold-soft)}
+@media(max-width:860px){.facts{grid-template-columns:1fr 1fr;gap:8px}}
+
+/* ---------- 05 product ---------- */
+.prod{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px);align-items:center}
+.bottle{position:relative;background:#fff;border:1px solid var(--line-ink)}
+.bottle{max-width:420px;justify-self:center;width:100%}
+.bottle img{width:100%;height:auto;aspect-ratio:auto}
+.bottle .label{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);text-align:center;color:#eaf3f8;font-family:var(--serif);mix-blend-mode:screen;pointer-events:none}
+.bottle .label .p{font-family:var(--mono);font-size:1rem;letter-spacing:.3em;display:block;opacity:.85}
+.bottle .label .big{font-weight:300;font-size:clamp(2.2rem,4.2vw,3rem);line-height:1;display:block;margin:6px 0 2px}
+.price{margin-top:8px}
+.bar{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line-ink)}
+.bar .who{font-size:1rem;font-weight:500;line-height:1.5}
+.bar .who small{display:block;font-weight:400;color:var(--ink2);font-size:1rem}
+.track{position:relative;height:40px}
+.fill{position:absolute;left:0;top:8px;height:24px;background:var(--ink);width:0;transition:width 1.4s var(--ease)}
+.fill.range{background:linear-gradient(90deg,var(--ink) 0 var(--lo),rgba(19,32,47,.28) var(--lo) 100%)}
+.fill.us{background:#167da0}
+.fill.us.range{background:linear-gradient(90deg,#167da0 0 var(--lo),rgba(22,125,160,.35) var(--lo) 100%)}
+.bar .amt{position:absolute;top:8px;line-height:24px;font-family:var(--mono);font-size:1rem;white-space:nowrap;padding-left:12px;transition:left 1.4s var(--ease);left:0}
+.bar .amt{background:var(--mist);padding:0 10px!important;margin-left:10px;color:var(--ink)}
+.price .fine{color:var(--ink2)}
+@media(max-width:860px){.prod{grid-template-columns:1fr}.bottle{max-width:380px}.bar{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- 06 patents ---------- */
+.archive{background:#08162a}
+.arch-head{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-bottom:40px}
+.arch-head div{padding:26px 28px}
+.arch-head div+div{border-left:1px solid var(--line)}
+.arch-head .v{font-family:var(--serif);font-weight:300;font-size:2.6rem;line-height:1}
+.arch-head p{font-size:1rem;color:var(--t2);margin-top:10px}
+@media(max-width:700px){.arch-head{grid-template-columns:repeat(3,minmax(0,1fr))}.arch-head div{padding:18px 14px}.arch-head .v{font-size:1.8rem}.arch-head p{font-size:1rem}}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px}
+.tools input{flex:1 1 260px;min-height:46px;background:transparent;border:1px solid var(--line);color:var(--t1);padding:0 16px;font:inherit;font-size:1rem}
+.tools input::placeholder{color:var(--t3)}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chipset button{min-height:40px;padding:0 14px;background:transparent;border:1px solid var(--line);color:var(--t2);font:inherit;font-size:1rem;cursor:pointer;font-family:var(--mono);letter-spacing:.06em}
+.chipset button[aria-pressed="true"]{background:var(--t1);color:var(--abyss);border-color:var(--t1)}
+.pt{width:100%;border-collapse:collapse;font-size:1rem}
+.pt th,.pt td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
+.pt thead th{font-family:var(--mono);font-weight:400;font-size:1rem;letter-spacing:.16em;color:var(--t3)}
+.pt td.no{font-family:var(--mono);font-size:1rem;white-space:nowrap}
+.pt td.no a{color:var(--ice);text-decoration:none;border-bottom:1px solid rgba(79,195,232,.35)}
+.pt td.d{font-family:var(--mono);font-size:1rem;color:var(--t2);white-space:nowrap}
+.pt .ty{font-family:var(--mono);font-size:1rem;border:1px solid var(--line);padding:2px 8px;color:var(--t2)}
+.arch-head{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.arch-head .to{font-size:max(20px,.5em);color:var(--t2)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fields{margin-bottom:36px}
+.fields .stack{display:flex;height:10px;gap:2px;margin-bottom:16px}
+.fields .stack i{display:block;height:100%}
+.fields .keys{display:flex;flex-wrap:wrap;gap:8px}
+.fields button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;background:transparent;border:1px solid var(--line);color:var(--t2);font:inherit;font-size:1rem;cursor:pointer}
+.fields button b{font-family:var(--mono);font-weight:400;color:var(--t1)}
+.fields button i{width:9px;height:9px;display:block}
+.fields button[aria-pressed="true"]{border-color:var(--t1);color:var(--t1);background:rgba(242,246,250,.06)}
+.pt td.f{font-size:1rem;color:var(--t2);white-space:nowrap}
+.pt td.f i{display:inline-block;width:7px;height:7px;margin-right:7px;vertical-align:1px}
+.pt td.t{min-width:12em}
+.pt .ty{white-space:nowrap}
+@media(max-width:700px){.pt{min-width:560px}.pt th,.pt td{padding:12px 10px}}
+.more{text-align:center;margin-top:28px}
+.more .btn{color:var(--t1);background:transparent;cursor:pointer;font-family:inherit}
+@media(max-width:700px){.arch-head{grid-template-columns:repeat(2,minmax(0,1fr))!important}.arch-head div:nth-child(3){border-left:0}.arch-head div:nth-child(n+3){border-top:1px solid var(--line)}.pt td.f,.pt th.f{display:none}}
+.empty{border:1px dashed rgba(200,169,106,.5);padding:48px 32px;text-align:center}
+.empty h3{font-family:var(--serif);font-weight:500;font-size:1.4rem;margin-bottom:10px}
+.empty p{color:var(--t2);font-size:1rem;max-width:36em;margin:0 auto}
+.empty ol{display:inline-block;text-align:left;margin-top:18px;color:var(--t2);font-size:1rem;padding-left:1.2em}
+
+/* ---------- 07 about ---------- */
+.about{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px);align-items:start}
+.about figure img{width:100%;aspect-ratio:1;object-fit:cover}
+.about figcaption{font-family:var(--mono);font-size:1rem;color:var(--ink2);margin-top:12px;letter-spacing:.06em}
+.quote{font-family:var(--serif);font-weight:300;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.5;margin-bottom:36px}
+.quote b{font-weight:700}
+.about .body p{color:var(--ink2);margin-bottom:16px}
+.cv{margin-top:36px;border-top:1px solid var(--ink)}
+.cv div{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line-ink);font-size:1rem}
+.cvh{margin-top:44px;font-family:var(--mono);font-size:1rem;letter-spacing:.14em;color:var(--ink2)}
+.cv dd small{display:block;color:var(--ink2);font-size:1rem;margin-top:4px}
+.cv dt{font-family:var(--mono);font-size:1rem;letter-spacing:.14em;color:var(--ink2);padding-top:3px}
+@media(max-width:860px){.about{grid-template-columns:1fr}.about figure{max-width:420px}}
+
+/* ---------- 08 vision ---------- */
+.vision{min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate;text-align:center}
+.vision>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.vision::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 55% at center,rgba(10,26,47,.78) 0%,rgba(10,26,47,.5) 100%),linear-gradient(0deg,rgba(10,26,47,.6),transparent 40%)}
+.vision .wrap{width:100%}
+.vision .kicker{justify-content:center}
+.vision .kicker::after{content:"";width:36px;height:1px;background:currentColor}
+.eight{display:flex;justify-content:center;align-items:baseline;gap:clamp(14px,3vw,40px);flex-wrap:wrap;margin:40px 0 36px;font-family:var(--serif)}
+.eight span{font-weight:300;font-size:clamp(2.6rem,7.5vw,6rem);line-height:1}
+.eight span small{font-size:max(20px,.32em);margin-left:.1em;font-weight:500}
+.eight .old{color:var(--t3);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--gold)}
+.eight .mid{color:var(--ice-soft)}
+.eight .new{color:var(--gold)}
+.eight i{font-style:normal;font-family:var(--mono);color:var(--t3);font-size:1.4rem}
+.vision p{color:#d3dfe9;max-width:40em;margin:0 auto 12px}
+.vision blockquote{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.8rem);margin-top:40px;font-weight:500}
+
+/* ---------- partner ---------- */
+.plans{display:grid;grid-template-columns:1fr 1.12fr 1fr;border:1px solid var(--line-ink);background:#fff}
+.plan{padding:40px 34px;display:flex;flex-direction:column}
+.plan+.plan{border-left:1px solid var(--line-ink)}
+.plan.f{background:var(--abyss);color:var(--t1);margin:-14px 0;padding-top:54px;padding-bottom:54px;position:relative}
+.plan .who{font-family:var(--mono);font-size:1rem;letter-spacing:.16em;color:var(--ink2)}
+.plan.f .who{color:var(--gold)}
+.plan h3{font-family:var(--serif);font-weight:700;font-size:1.5rem;margin:8px 0 6px}
+.plan .fig{font-family:var(--serif);font-weight:300;font-size:1.6rem;margin:10px 0 20px}
+.plan .fig small{font-family:var(--sans);font-size:1rem;color:var(--ink2);margin-left:6px}
+.plan.f .fig small{color:var(--t2)}
+.plan ul{list-style:none;flex:1;border-top:1px solid var(--line-ink)}
+.plan.f ul{border-color:var(--line)}
+.plan li{padding:11px 0;border-bottom:1px solid var(--line-ink);font-size:1rem}
+.plan.f li{border-color:var(--line)}
+.plan .btn{margin-top:28px;justify-content:center;border-color:var(--ink);color:var(--ink)}
+.plan .btn:hover{background:var(--ink);color:var(--mist)}
+.plan.f .btn{border-color:var(--gold)}
+.channels{margin-top:48px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:1rem;color:var(--ink2)}
+.channels b{font-family:var(--mono);font-weight:400;font-size:1rem;letter-spacing:.16em;color:var(--ink);margin-right:8px}
+@media(max-width:900px){.plans{grid-template-columns:1fr}.plan+.plan{border-left:0;border-top:1px solid var(--line-ink)}.plan.f{margin:0}}
+
+/* ---------- contact + footer ---------- */
+.contact .big{font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,6vw,5rem);line-height:1.15;max-width:12em}
+.contact .big em{font-style:normal;color:var(--gold)}
+.lead{margin-top:44px;max-width:760px;scroll-margin-top:90px}
+.lead h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3vw,2rem);margin-bottom:6px}
+.lead .sub{color:var(--t2);margin-bottom:22px}
+.lead .row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.lead label{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:1rem;letter-spacing:.1em;color:var(--t3)}
+.lead input,.lead select,.lead textarea{min-height:48px;background:transparent;border:1px solid var(--line);color:var(--t1);padding:10px 16px;font:inherit;font-size:1rem;letter-spacing:.02em;border-radius:0}
+.lead select option{color:#13202f}
+.lead textarea{min-height:96px;resize:vertical;margin-bottom:16px}
+.lead input:focus,.lead select:focus,.lead textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.lead .hp{position:absolute;left:-9999px}
+.lead .btn{cursor:pointer;font-family:inherit}
+.lead .msg{margin-top:14px;min-height:1.6em}
+.lead .msg.err{color:#ff9d8a}
+.lead .done{padding:28px;border:1px solid var(--gold);color:var(--t1)}
+@media(max-width:700px){.lead .row{grid-template-columns:1fr}}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:1px solid var(--line)}
+.cgrid div{padding:24px 24px 0 0}
+.cgrid dt{font-family:var(--mono);font-size:1rem;letter-spacing:.18em;color:var(--t3);margin-bottom:6px}
+@media(max-width:700px){.cgrid{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:40px 0 56px;font-size:1rem;color:var(--t3)}
+footer .disc{max-width:62em;line-height:1.8;margin-bottom:16px;color:var(--t2)}
+
+@media(max-width:700px){.hero h1{font-size:2.5rem}.hero h1 b{white-space:nowrap}.chap .no{width:auto;justify-self:start;padding-right:24px}.iso-fig img{aspect-ratio:4/3;object-position:50% 75%}.kicker{letter-spacing:.2em}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<nav class="nav" id="nav" aria-label="主選單"><div class="wrap">
+  <a class="brand" href="#top">楊博士 <small>DR. YANG</small></a>
+  <ul>
+    <li><a href="#water">低氘水</a></li><li><a href="#motor">細胞能量</a></li><li><a href="#tech">核心技術</a></li>
+    <li><a href="#qishan">旗山基地</a></li><li><a href="#archive">專利檔案</a></li><li><a href="#about">關於</a></li><li><a href="#partner">合作</a></li>
+  </ul>
+</div></nav>
+
+<main id="main">
+<!-- HERO -->
+<header class="hero" id="top">
+  <img src="img/hero.webp" alt="" fetchpriority="high">
+  <div class="wrap">
+    <div class="kicker">Cellular Energy · Water Science</div>
+    <h1>從一滴水，<br>重新理解<b>細胞能量</b></h1>
+    <p class="lede">楊博士與漢諾威研發團隊，把石墨烯篩分氫同位素的物理突破，結合台灣半導體奈米製程經驗，做成常溫、低耗能的降氘技術——讓低氘水從少數人的奢侈品，變成一般家庭喝得起的日常。</p>
+    <div class="cta">
+      <a href="#tech" class="btn gold">看見石墨烯如何篩分 <span class="ar">→</span></a>
+      <a href="#partner" class="btn ghost">合作與邀約</a>
+    </div>
+  </div>
+  <div class="hero-meta">D/H · <span>143 ppm</span><br>GRAPHENE · ROOM TEMP.<br>QISHAN, KAOHSIUNG</div>
+</header>
+
+<!-- LEDGER -->
+<div class="ledger" aria-label="關鍵數據"><div class="wrap">
+  <div class="cell reveal"><div class="v" data-n="150">0<u>ppm</u></div><p>台灣陸地水體的氘含量背景值；低於此值即稱「低氘水」</p></div>
+  <div class="cell reveal"><div class="v" data-n="143">0<u>ppm</u></div><p>漢諾威產品氘含量目標值</p><span class="src">漢諾威研發團隊提供</span></div>
+  <div class="cell reveal"><div class="v" data-n="80" data-pre="−">0<u>%+</u></div><p>相較傳統蒸餾塔，建廠成本降幅</p><span class="src">漢諾威研發團隊提供</span></div>
+  <div class="cell reveal"><div class="v" data-n="69.68" data-d="2">0<u>%</u></div><p>核電廠區水質測試中，濾芯對氚的物理去除率</p><span class="src">漢諾威研發團隊提供</span></div>
+</div></div>
+
+<!-- 01 WATER -->
+<section class="sec light" id="water"><div class="wrap">
+  <div class="chap reveal"><div class="no">01 / 低氘水</div><div>
+    <h2>氫有三兄弟，<br>差別只在<em>一顆中子</em></h2>
+    <p>水是 H₂O，但這個「H」並不只有一種。原子核多帶一顆中子，就成了比氫重一倍的「氘」。低氘水，就是把水裡的氘含量降到自然背景值以下的水。</p>
+  </div></div>
+  <div class="iso-grid">
+    <figure class="iso-fig reveal">
+      <img src="img/isotope.jpg" alt="示意圖：左為拖著冰藍光尾、快速移動的氫粒子，右為沉緩的金色氘粒子" loading="lazy" width="1024" height="1024">
+      <figcaption>FIG. 01 — 輕盈的氫（藍）與沉重的氘（金）　示意圖</figcaption>
+    </figure>
+    <div class="reveal">
+      <div class="iso-table">
+        <div class="iso-row"><div class="sym"><sup>1</sup>H</div><div><h3>氕 · 一般的氫<span>1p · 0n</span></h3><p>宇宙最基本的元素，推動細胞能量合成的主角。</p></div></div>
+        <div class="iso-row key"><div class="sym"><sup>2</sup>H</div><div><h3>氘 · 重氫<span>1p · 1n</span></h3><p>沒有放射性，但質量是氫的兩倍。海水約 155 ppm，陸地自來水、河川約 150 ppm。</p></div></div>
+        <div class="iso-row"><div class="sym"><sup>3</sup>H</div><div><h3>氚<span>1p · 2n</span></h3><p>具放射性，自然界極微量，多見於核反應環境。</p></div></div>
+      </div>
+      <p class="def">水中氘含量低於 <b>150 ppm</b>，即稱為低氘水（Deuterium-Depleted Water, DDW）。</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 02 MOTOR -->
+<section class="sec motor" id="motor">
+  <div class="motor-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="chap reveal"><div class="no">02 / 細胞能量</div><div>
+      <h2>粒線體裡，<br>有一具<em>每分鐘九千轉</em>的馬達</h2>
+      <p>細胞的能量貨幣 ATP，由粒線體內膜上的 ATP 合成酶產生。它像一具分子馬達，靠氫離子穿過狹窄通道推動旋轉。研究者關注的問題是：當比氫重一倍的氘擠進通道，馬達會不會被拖慢？</p>
+    </div></div>
+    <div class="rpm reveal" aria-label="馬達轉速：低氘環境約每分鐘 9000 轉，高氘環境降至 5000 轉以下">
+      <div><div class="n hi" data-n="9000" data-sep="1">0</div><div class="lab">RPM · 低氘／純氫環境</div></div>
+      <div class="arrow">→</div>
+      <div><div class="n lo" data-n="5000" data-sep="1" data-pre="&lt;">0</div><div class="lab">RPM · ≥150 ppm 高氘環境</div></div>
+    </div>
+    <ol class="chain reveal">
+      <li><b>高氘水環境</b><span>細胞長期處於氘含量 ≥150 ppm 的水環境</span></li>
+      <li><b>同位素效應</b><span>質量兩倍的氘進入 ATP 合成酶的狹窄質子通道</span></li>
+      <li><b>馬達卡頓</b><span>資料指出平均每 4.2 秒卡頓一次，轉速明顯下降</span></li>
+      <li><b>能量減產</b><span>質子動力無法順利轉為 ATP，能量產出下降</span></li>
+      <li><b>自由基增加</b><span>未轉換的能量形成活性氧 ROS，與慢性發炎相關</span></li>
+    </ol>
+    <div class="hvd reveal">
+      <div><div class="t">HYDROGEN WATER</div><h3>氫水：事後清理</h3><p>氫分子作為抗氧化物質，用來中和已經產生的自由基。</p></div>
+      <div><div class="t">DEUTERIUM-DEPLETED WATER</div><h3>低氘水：源頭減量</h3><p>降低水環境中的氘，研究方向在於減少馬達卡頓、從源頭降低自由基生成。</p></div>
+    </div>
+    <p class="fine">本段依漢諾威研發團隊整理之研究資料以科普方式說明，數據為研究推論，非針對個人之醫療效果宣稱。</p>
+  </div>
+</section>
+
+<!-- 03 TECH -->
+<section class="sec" id="tech"><div class="wrap">
+  <div class="chap reveal"><div class="no">03 / 核心技術</div><div>
+    <h2>不燒鍋爐，<br>用一層<em>石墨烯</em>把氘攔下來</h2>
+    <p>延續英國曼徹斯特大學團隊「石墨烯可篩分氫同位素」的研究發現，漢諾威團隊把它做成可量產的濾芯：在常溫常壓下，讓氫通過、把氘留在膜上。</p>
+  </div></div>
+
+  <div class="tech-hero reveal">
+    <img src="img/sieve.webp" alt="示意圖：多層石墨烯薄片形成極窄通道，藍色氫離子通過、金色氘離子卡在通道口" loading="lazy" width="1792" height="1024">
+    <div class="sim">
+      <div class="tag">LIVE · 篩分模擬</div>
+      <canvas id="sieve" aria-label="動畫：藍色氫粒子快速穿過石墨烯晶格，金色氘粒子被攔在上方" role="img"></canvas>
+      <div class="cap"><i>氫 H · 通過</i><i class="d">氘 D · 攔截</i><span id="cnt">D 攔截 0</span></div>
+    </div>
+  </div>
+
+  <div class="tblwrap reveal">
+  <table class="cmp">
+    <caption>傳統蒸餾 vs. 常溫石墨烯 — 資料來源：漢諾威研發團隊</caption>
+    <thead><tr><th scope="col">比較</th><th scope="col">傳統精餾蒸餾法</th><th scope="col" class="us">漢諾威常溫石墨烯物理分離</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">原理</th><td>靠 H₂O 與 HDO 僅 1.4°C 的沸點差，反覆加熱、蒸發、冷凝數十次</td><td class="us">石墨烯奈米級隙縫，常溫常壓下物理篩分</td></tr>
+      <tr><th scope="row">能耗</th><td>極高：大量熱能、高壓電力與冷凍循環</td><td class="us">極低：不需熱源，也不需深度冷凝</td></tr>
+      <tr><th scope="row">建廠成本</th><td>約 NT$ 2～3 億元，需大型蒸餾塔</td><td class="us">模組化設備，降幅 80% 以上</td></tr>
+      <tr><th scope="row">一瓶 600ml</th><td>進口品約 NT$ 150～350</td><td class="us">約 NT$ 65～75</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="pillars reveal">
+    <div><div class="k">SUB-NANOMETER</div><h3>半導體級精度</h3><p>導入半導體製程的微影控制、原子層沉積（ALD）與原子級隙縫對齊經驗，讓孔隙穩定維持在「放氫、攔氘」的臨界尺度。</p></div>
+    <div><div class="k">TRITIUM TEST</div><h3>連氚都攔得下</h3><p>氚比氘更難分離。核電廠區水質測試中，濾芯對氚的去除率達 69.68%，佐證其對氘的篩分能力。</p></div>
+    <div><div class="k">UPGRADABLE MODULE</div><h3>接在 RO 後面</h3><p>RO 能攔重金屬與細菌，卻無法降氘。降氘濾芯設計成標準模組，串接在既有 RO 系統之後——是接力，不是競爭。</p></div>
+  </div>
+</div></section>
+
+<!-- 04 QISHAN -->
+<section class="qishan" id="qishan">
+  <img src="img/qishan.webp" alt="清晨薄霧中，坐落於翠綠山丘間的現代化無菌產線建築，屋頂設有大氣取水設備" loading="lazy" width="1792" height="1024">
+  <div class="wrap">
+    <div class="chap reveal"><div class="no">04 / 旗山基地</div><div>
+      <h2>水，從<em>空氣</em>裡來</h2>
+      <p>高雄旗山示範基地以大氣水生成（AWG）技術擷取空氣中的水分，從源頭避開地表水的重金屬與農藥污染，再經全封閉無菌產線充填。</p>
+    </div></div>
+    <div class="facts reveal">
+      <div><b>空中取水</b><span>大氣水生成 AWG</span></div>
+      <div><b>雙認證產線</b><span>ISO 22000 · HACCP</span></div>
+      <div><b>全封閉充填</b><span>無菌自動化</span></div>
+      <div><b>天然礦脈</b><span class="minerals">Se 硒 · Sr 鍶 · Ge 鍺</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 PRODUCT -->
+<section class="sec light" id="product"><div class="wrap">
+  <div class="prod">
+    <figure class="bottle reveal">
+      <img src="img/hnv-bottle-white.webp" alt="HNV 低氘天然微量元素礦泉水瓶裝產品" loading="lazy" width="758" height="1758">
+    </figure>
+    <div>
+      <div class="chap reveal" style="grid-template-columns:1fr;margin-bottom:40px"><div class="no" style="width:190px">05 / 價格</div><div>
+        <h2>同一種水，<br><em>不必再是奢侈品</em></h2>
+        <p>過去低氘水仰賴高耗能蒸餾、長期由歐洲進口。常溫製程把成本壓下來，價格才有機會降到日常可以負擔的位置。</p>
+      </div></div>
+      <div class="price reveal" id="price">
+        <div class="bar"><div class="who">歐洲進口瓶裝<small>每瓶 600ml</small></div><div class="track"><div class="fill range" data-w="100" style="--lo:43%"></div><span class="amt" data-l="100">NT$ 150–350</span></div></div>
+        <div class="bar"><div class="who">漢諾威低氘水<small>每瓶 600ml</small></div><div class="track"><div class="fill us range" data-w="21.4" style="--lo:87%"></div><span class="amt" data-l="21.4">NT$ 65–75</span></div></div>
+        <div class="bar"><div class="who">每日訂閱<small>每天 2 瓶・共 1.2L</small></div><div class="track"><div class="fill us" data-w="14.3"></div><span class="amt" data-l="14.3">NT$ 100／天 · 月費 3,000</span></div></div>
+        <p class="fine">價格依漢諾威研發團隊提供資料，實際售價以官方公告為準。訂閱方案為每天 1.2 公升，與單瓶 600ml 比較時請留意容量差異。</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 06 ARCHIVE -->
+<section class="sec archive" id="archive"><div class="wrap">
+  <div class="chap reveal"><div class="no">06 / 專利檔案</div><div>
+    <h2>從一座植物工廠，<br>到<em>一杯水</em></h2>
+    <p>以發明人「楊境界」比對公開專利資料庫，2016 年起陸續提出的申請橫跨智慧農業、氫氣泡水、海淡水分離、太陽能與流體發電。同一項發明在不同階段（公開、核准）或不同國家會有不同號碼，下表逐筆列出，點擊號碼可查看原始文件。</p>
+  </div></div>
+  <div class="arch-head reveal">
+    <div><div class="v" data-n="132">0</div><p>技術家族</p></div>
+    <div><div class="v" data-n="163">0</div><p>公開文件（台灣・日本）</p></div>
+    <div><div class="v" data-n="31">0</div><p>發明專利核准（台 29・日 2）</p></div>
+    <div><div class="v">2016<span class="to">–24</span></div><p>優先權年份</p></div>
+  </div>
+  <div class="fields reveal" id="fields" aria-label="技術領域分布"></div>
+  <div class="tools reveal">
+    <label for="q" class="vh">搜尋專利</label>
+    <input id="q" type="search" placeholder="搜尋名稱或號碼，例如：氫、海水、太陽能、TWI…" autocomplete="off">
+    <div class="chipset" id="chips" role="group" aria-label="依申請地篩選"></div>
+  </div>
+  <div class="tblwrap reveal" id="ptWrap"></div>
+  <div class="more"><button type="button" id="more" class="btn ghost">顯示全部 <span class="ar" id="moreN"></span></button></div>
+  <p class="fine">資料說明：本表依 Google Patents 公開資料彙整（2026 年 10 月擷取），以發明人「楊境界」比對；申請人為四季洋圃生物機電、四季洋圃能源科技、四季農業高科技等公司。<strong>中文名稱為依英文資料暫譯，正式名稱以智慧局公告為準。</strong>經濟部智慧財產局 GPSS 系統的登記筆數另依其統計口徑計算；尚未公開的申請案不在此列。各專利目前的有效狀態，請以各國專利局查詢結果為準。</p>
+</div></section>
+
+<!-- 07 ABOUT -->
+<section class="sec light" id="about"><div class="wrap">
+  <div class="about">
+    <figure class="reveal">
+      <img src="img/yang.jpg" alt="楊境界手持麥克風演講" loading="lazy" width="520" height="512">
+      <figcaption>楊境界 C.C. Yang・演講現場</figcaption>
+    </figure>
+    <div>
+      <div class="chap reveal" style="grid-template-columns:1fr;margin-bottom:36px"><div class="no" style="width:190px">07 / 關於</div><div><h2>楊境界 博士</h2></div></div>
+      <p class="quote reveal">「科技真正的價值，<br><b>是讓更多人用得起。</b>」</p>
+      <div class="body reveal">
+        <p>楊博士專注於氫同位素與細胞能量代謝研究。他與漢諾威研發團隊把實驗室裡的石墨烯篩分技術，轉化為可以量產的常溫降氘製程，並在高雄旗山建立示範生產基地。</p>
+        <p>在這之前，他曾擔任四季洋圃生物機電總經理，也是一位多產的發明人：2016 年起，以四季洋圃系列公司提出的專利橫跨植物工廠、氫氣泡水、海淡水分離、太陽能與流體發電，一路都繞著「水」與「能源」打轉。他的足跡不只在台灣——太陽能增效系統曾赴日本、氫綠能農業園區曾與新加坡簽約，如今又回到台灣，把低氘水做成一般家庭喝得起的日常。</p>
+        <p>他想做的事很單純：讓原本一瓶上百元、只有少數人負擔得起的好水，走進一般家庭的餐桌。</p>
+      </div>
+      <dl class="cv reveal">
+        <div><dt>學位</dt><dd>博士<small>專長領域：生物科技・環境科學・綠能農業</small></dd></div>
+        <div><dt>現職</dt><dd>漢諾威精密科技股份有限公司 高級技術顧問<br><span style="color:var(--ink2)">Hannover Technology Co., Ltd.</span></dd></div>
+        <div><dt>兼任</dt><dd>ESG 永續發展協會 綠能農業委員會 主任委員</dd></div>
+        <div><dt>曾任</dt><dd>四季洋圃生物機電股份有限公司 總經理<small>並擔任四季洋圃集團研發顧問，主持太陽能增效、氫氧超微氣泡等技術開發</small></dd></div>
+        <div><dt>研究</dt><dd>氫同位素分離・石墨烯薄膜・水質科學</dd></div>
+        <div><dt>專利</dt><dd>132 個技術家族・163 份公開文件（台灣・日本）<a href="#archive">見專利檔案 →</a></dd></div>
+        <div><dt>產線</dt><dd>高雄旗山示範基地・ISO 22000／HACCP</dd></div>
+      </dl>
+      <p class="cvh reveal">國際足跡</p>
+      <dl class="cv reveal" style="margin-top:12px">
+        <div><dt>日本</dt><dd>2022 年：四季洋圃的 SolarUp 太陽能增效系統赴日本展出，據報導已與一座大型地面太陽能電廠簽約、進入測試，首批安裝 12 台<small>公司表示可提升供電量約 30–40%，實際成效以測試結果為準。</small></dd></div>
+        <div><dt>新加坡</dt><dd>四季洋圃與新加坡科技農業公司 MEOD、新加坡政府林厝港農業科技園區簽訂合作，取得 6 公頃土地，規劃建設「氫綠能農業 5.0 綜合園區」</dd></div>
+        <div><dt>台灣＋矽谷</dt><dd>2025 年 3 月 22 日，於高雄智慧城市展期間的「台灣＋矽谷新創論壇」，代表漢諾威精密科技發表「創新碳中和解決方案及設備」</dd></div>
+      </dl>
+      <p class="fine" style="margin-top:18px;color:var(--ink2)">資料來源：<a href="https://www.chinatimes.com/newspapers/20221027000378-260210" target="_blank" rel="noopener">工商時報 2022/10/27</a>、<a href="https://www.storm.mg/article/1083018" target="_blank" rel="noopener">風傳媒</a>、<a href="https://www.ctee.com.tw/news/20250325700935-431202" target="_blank" rel="noopener">工商時報 2025/3/25</a>、<a href="https://www.kmdn.gov.tw/1117/1271/1272/567900?cprint=pt" target="_blank" rel="noopener">公開講座資訊</a>。以上依公開報導整理。</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 08 VISION -->
+<section class="vision" id="vision">
+  <img src="img/vision.webp" alt="清晨陽光下，長者與家人在公園步道並肩散步" loading="lazy" width="1792" height="1024">
+  <div class="wrap">
+    <div class="kicker reveal">08 / Vision</div>
+    <div class="eight reveal" aria-label="把不健康的歲月從 8 年縮短到 8 天，甚至 8 小時">
+      <span class="old">8<small>年</small></span><i>→</i><span class="mid">8<small>天</small></span><i>→</i><span class="new">8<small>小時</small></span>
+    </div>
+    <p class="reveal">依衛生福利部統計，國人一生中「不健康的歲月」平均約 8 年。這段時間，是長者的尊嚴，也是一個家庭的重擔。</p>
+    <p class="reveal">楊博士希望從每天喝的一杯水開始，陪大家養成更好的生活習慣。</p>
+    <blockquote class="reveal">活得健康，老得有尊嚴。</blockquote>
+  </div>
+</section>
+
+<!-- PARTNER -->
+<section class="sec light" id="partner"><div class="wrap">
+  <div class="chap reveal"><div class="no">09 / 合作</div><div>
+    <h2>不必自己蓋廠，<br>直接接上<em>旗山產線</em></h2>
+    <p>省下 NT$ 2～3 億元的建廠投資，直接對接 ISO 22000／HACCP 自動化產線。</p>
+  </div></div>
+  <div class="plans reveal">
+    <div class="plan"><div class="who">個人・家庭</div><h3>每日健康訂閱</h3><div class="fig">NT$ 3,000<small>／月</small></div>
+      <ul><li>每天 2 瓶，共 1.2 公升</li><li>換算每天約 NT$ 100</li><li>定期配送到府</li></ul>
+      <a href="#lead" class="btn" data-item="了解訂閱">了解訂閱</a></div>
+    <div class="plan f"><div class="who">區域經營夥伴</div><h3>HNV 品牌加盟</h3><div class="fig">NT$ 200–300 萬<small>加盟投資</small></div>
+      <ul><li>取得區域品牌經營權</li><li>總部水質認證背書</li><li>行銷資源與穩定直供</li><li>適合企業福利、診所、俱樂部通路</li></ul>
+      <a href="#lead" class="btn gold" data-item="索取加盟說明">索取加盟說明</a></div>
+    <div class="plan"><div class="who">自創品牌業者</div><h3>OEM／OBM 代工</h3><div class="fig">NT$ 100–200 萬<small>履約保證金</small></div>
+      <ul><li>合約期滿全額退還</li><li>不需自設工廠</li><li>一站式代工與包裝客製</li></ul>
+      <a href="#lead" class="btn" data-item="洽詢代工">洽詢代工</a></div>
+  </div>
+  <div class="channels reveal"><b>適合通路</b>企業高管福利 · 抗衰老診所 · 醫美中心 · 高爾夫俱樂部 · 社群訂閱 · 既有 RO 淨水通路</div>
+  <p class="fine" style="color:var(--ink2)">＊加盟與代工條件以正式合約及加盟資訊揭露文件為準。</p>
+</div></section>
+
+<!-- CONTACT -->
+<section class="sec contact" id="contact"><div class="wrap">
+  <div class="kicker reveal">Contact</div>
+  <p class="big reveal" style="margin-top:24px">演講、採訪、合作——<br><em>邀約楊博士</em></p>
+  <p class="reveal" style="color:var(--t2);margin-top:20px">漢諾威精密科技股份有限公司・楊境界 高級技術顧問</p>
+  <form class="lead reveal" id="lead" novalidate>
+    <h3>留下資料，我們主動聯絡您</h3>
+    <p class="sub">訂閱、加盟、代工或邀約演講，填好送出即可，不用打電話。</p>
+    <div class="row">
+      <label>姓名<input name="name" type="text" maxlength="30" autocomplete="name" required></label>
+      <label>電話<input name="phone" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" required></label>
+    </div>
+    <div class="row">
+      <label>想了解的項目<select name="item" required>
+        <option>了解訂閱</option><option>索取加盟說明</option><option>洽詢代工</option><option>演講／採訪邀約</option><option>其他</option>
+      </select></label>
+      <label>Email（選填）<input name="email" type="email" maxlength="80" autocomplete="email"></label>
+    </div>
+    <label style="margin-bottom:0">留言（選填）</label>
+    <textarea name="message" maxlength="500" placeholder="例如：想了解的區域、規模或問題"></textarea>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn gold" type="submit">送出，請與我聯絡</button>
+    <p class="msg" role="status" aria-live="polite"></p>
+  </form>
+  <dl class="cgrid reveal">
+    <div><dt>電話</dt><dd><a href="tel:+88676665077">07-666-5077</a></dd></div>
+    <div><dt>手機</dt><dd><a href="tel:+886972991567">0972-991-567</a></dd></div>
+    <div><dt>EMAIL</dt><dd><a href="mailto:ccyang.farm@gmail.com">ccyang.farm@gmail.com</a></dd></div>
+    <div><dt>網站</dt><dd><a href="https://yanghnv.com" target="_blank" rel="noopener">yanghnv.com</a></dd></div>
+    <div><dt>傳真</dt><dd>07-666-3108</dd></div>
+    <div><dt>地址</dt><dd>842 高雄市旗山區中寮一路 24 之 1 號</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p class="disc">本頁所述產品為食品，非藥品，不具醫療效能，無法取代正規醫療；如有身體不適，請諮詢專業醫師。研究相關內容僅供知識分享。頁面圖片為示意圖。</p>
+  © 漢諾威精密科技股份有限公司 Hannover Technology Co., Ltd.｜統一編號 95456578
+</div></footer>
+
+<script>
+/* ===== 專利資料：拿到 GPSS 匯出檔後填入這裡 =====
+   格式：{no:"TWI123456B", title:"發明名稱", date:"2019-05-01", cc:"TW", type:"發明", url:"https://..."} */
+const PATENTS = [{"no":"TW201813498A","title":"雙流體植物滲透灌溉系統及其方法","date":"2016-10-03","cc":"TW","type":"發明公開","field":"agri","owner":"楊境界","url":"https://patents.google.com/patent/TW201813498A/zh"},{"no":"TWI638600B","title":"雙流體木本植物滲透灌溉系統及其方法","date":"2016-10-03","cc":"TW","type":"發明核准","field":"agri","owner":"楊境界","url":"https://patents.google.com/patent/TWI638600B/zh"},{"no":"TWM554551U","title":"溫室或植物溫度調節系統","date":"2017-03-24","cc":"TW","type":"新型","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM554551U/zh"},{"no":"TW201836468A","title":"光電導光貨櫃式植物工廠","date":"2017-04-13","cc":"TW","type":"發明公開","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW201836468A/zh"},{"no":"TW201900004A","title":"根莖葉菜類魚菜共生系統","date":"2017-05-09","cc":"TW","type":"發明公開","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW201900004A/zh"},{"no":"TW201900010A","title":"魚菜共生系統之養液供應裝置","date":"2017-05-09","cc":"TW","type":"發明公開","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW201900010A/zh"},{"no":"TW201905376A","title":"太陽光源螢光燈","date":"2017-06-14","cc":"TW","type":"發明公開","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW201905376A/zh"},{"no":"TW201906308A","title":"太陽光源植物燈","date":"2017-06-14","cc":"TW","type":"發明公開","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW201906308A/zh"},{"no":"JP3212905U","title":"導光貨櫃式植物工廠","date":"2017-07-27","cc":"JP","type":"實用新案","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/JP3212905U/zh"},{"no":"JP3213002U","title":"太陽光源日光燈","date":"2017-08-01","cc":"JP","type":"實用新案","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/JP3213002U/zh"},{"no":"JP3213003U","title":"太陽光源植物燈","date":"2017-08-01","cc":"JP","type":"實用新案","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/JP3213003U/zh"},{"no":"TW201912009A","title":"全日光源植物工廠","date":"2017-08-24","cc":"TW","type":"發明公開","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW201912009A/zh"},{"no":"TW201912011A","title":"日光與人工光源混合式植物工廠","date":"2017-08-24","cc":"TW","type":"發明公開","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW201912011A/zh"},{"no":"TWI635799B","title":"全日光源植物工廠","date":"2017-08-24","cc":"TW","type":"發明核准","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI635799B/zh"},{"no":"TWI635800B","title":"日光與人工光源混合式植物工廠","date":"2017-08-24","cc":"TW","type":"發明核准","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI635800B/zh"},{"no":"TWM562852U","title":"超微氫氣泡水製造裝置","date":"2017-12-21","cc":"TW","type":"新型","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM562852U/zh"},{"no":"TW201928267A","title":"全熱交換節能空調系統","date":"2017-12-21","cc":"TW","type":"發明公開","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW201928267A/zh"},{"no":"TW201927400A","title":"超微氫氣泡水實施方法及製造裝置","date":"2017-12-21","cc":"TW","type":"發明公開","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW201927400A/zh"},{"no":"TWM562948U","title":"空調裝置","date":"2017-12-21","cc":"TW","type":"新型","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM562948U/zh"},{"no":"TWI640730B","title":"全熱交換節能空調系統","date":"2017-12-21","cc":"TW","type":"發明核准","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI640730B/zh"},{"no":"TWI658863B","title":"超微氫氣泡水實施方法及製造裝置","date":"2017-12-21","cc":"TW","type":"發明核准","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI658863B/zh"},{"no":"TWM562566U","title":"芽菜培育裝置","date":"2018-01-24","cc":"TW","type":"新型","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM562566U/zh"},{"no":"TWM563740U","title":"有機生物肥料自動控制系統","date":"2018-01-24","cc":"TW","type":"新型","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM563740U/zh"},{"no":"TWM562710U","title":"增氧超微氣泡水製造裝置","date":"2018-01-24","cc":"TW","type":"新型","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM562710U/zh"},{"no":"TW201931995A","title":"有機生物肥料自動控制系統","date":"2018-01-24","cc":"TW","type":"發明公開","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW201931995A/zh"},{"no":"TW201932190A","title":"多功能超微氣泡水實施方法及裝置","date":"2018-01-24","cc":"TW","type":"發明公開","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW201932190A/zh"},{"no":"TW201931994A","title":"增氧超微氣泡水製造裝置","date":"2018-01-24","cc":"TW","type":"發明公開","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW201931994A/zh"},{"no":"TW201931991A","title":"育苗裝置","date":"2018-01-24","cc":"TW","type":"發明公開","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW201931991A/zh"},{"no":"TWI664899B","title":"有機生物肥料自動控制系統","date":"2018-01-24","cc":"TW","type":"發明核准","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI664899B/zh"},{"no":"TWI661765B","title":"育苗裝置","date":"2018-01-24","cc":"TW","type":"發明核准","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI661765B/zh"},{"no":"TWI657733B","title":"增氧超微氣泡水製造裝置","date":"2018-01-24","cc":"TW","type":"發明核准","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI657733B/zh"},{"no":"TWM565407U","title":"貨櫃式太陽能熱電發電系統","date":"2018-02-09","cc":"TW","type":"新型","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM565407U/zh"},{"no":"TWM565406U","title":"貨櫃式太陽能儲熱儲電系統","date":"2018-02-09","cc":"TW","type":"新型","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM565406U/zh"},{"no":"TW201935724A","title":"貨櫃式太陽能熱電發電系統","date":"2018-02-09","cc":"TW","type":"發明公開","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW201935724A/zh"},{"no":"TWM565280U","title":"貨櫃式太陽能蒸汽鍋爐系統","date":"2018-02-14","cc":"TW","type":"新型","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM565280U/zh"},{"no":"TWM565198U","title":"貨櫃式太陽能海水淡化及污水淨化系統","date":"2018-02-14","cc":"TW","type":"新型","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM565198U/zh"},{"no":"TWM565286U","title":"貨櫃式太陽能吸收式製冷系統","date":"2018-02-14","cc":"TW","type":"新型","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM565286U/zh"},{"no":"TWM565292U","title":"貨櫃式太陽能乾燥系統","date":"2018-02-14","cc":"TW","type":"新型","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM565292U/zh"},{"no":"TWM563745U","title":"發光二極體燈座","date":"2018-04-11","cc":"TW","type":"新型","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM563745U/zh"},{"no":"TWI664383B","title":"傘式太陽光集熱器","date":"2018-04-11","cc":"TW","type":"發明核准","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI664383B/zh"},{"no":"TW201944011A","title":"傘式太陽光集熱裝置","date":"2018-04-11","cc":"TW","type":"發明公開","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW201944011A/zh"},{"no":"TW201943333A","title":"發光二極體燈座","date":"2018-04-11","cc":"TW","type":"發明公開","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW201943333A/zh"},{"no":"TWM568333U","title":"溫室儲熱裝置","date":"2018-04-11","cc":"TW","type":"新型","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM568333U/zh"},{"no":"TWI683618B","title":"發光二極體燈座","date":"2018-04-11","cc":"TW","type":"發明核准","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI683618B/zh"},{"no":"TWM565311U","title":"建築集光體","date":"2018-04-19","cc":"TW","type":"新型","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM565311U/zh"},{"no":"TWM564129U","title":"集光體","date":"2018-04-19","cc":"TW","type":"新型","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM564129U/zh"},{"no":"TW201943997A","title":"集光體","date":"2018-04-19","cc":"TW","type":"發明公開","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW201943997A/zh"},{"no":"JP2020528567A","title":"集光器","date":"2018-04-27","cc":"JP","type":"特許公開","field":"solar","owner":"張鈴宏","url":"https://patents.google.com/patent/JP2020528567A/zh"},{"no":"TWM573750U","title":"電解氫氧超微氣泡裝置","date":"2018-09-26","cc":"TW","type":"新型","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM573750U/zh"},{"no":"TWM573659U","title":"氫氧超微氣泡裝置","date":"2018-09-26","cc":"TW","type":"新型","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM573659U/zh"},{"no":"TW202012316A","title":"電解氫氧超微氣泡裝置","date":"2018-09-26","cc":"TW","type":"發明公開","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202012316A/zh"},{"no":"TW202012317A","title":"氫氧超微氣泡裝置","date":"2018-09-26","cc":"TW","type":"發明公開","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202012317A/zh"},{"no":"TWI690494B","title":"氫氧超微氣泡裝置","date":"2018-09-26","cc":"TW","type":"發明核准","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI690494B/zh"},{"no":"TWI689468B","title":"電解氫氧超微氣泡裝置","date":"2018-09-26","cc":"TW","type":"發明核准","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI689468B/zh"},{"no":"TWM573661U","title":"氫微氣泡裝置","date":"2018-11-07","cc":"TW","type":"新型","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM573661U/zh"},{"no":"TW202017647A","title":"氫微氣泡產生方法及其裝置","date":"2018-11-07","cc":"TW","type":"發明公開","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202017647A/zh"},{"no":"TWM574939U","title":"溫室負離子旋轉噴霧裝置","date":"2018-11-23","cc":"TW","type":"新型","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM574939U/zh"},{"no":"TWM582954U","title":"醫療用供水器","date":"2018-11-23","cc":"TW","type":"新型","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM582954U/zh"},{"no":"TWM577763U","title":"廣角噴霧器","date":"2018-11-23","cc":"TW","type":"新型","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM577763U/zh"},{"no":"TW202020375A","title":"負離子空氣淨化器","date":"2018-11-23","cc":"TW","type":"發明公開","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202020375A/zh"},{"no":"TW202019562A","title":"廣角噴霧噴嘴","date":"2018-11-23","cc":"TW","type":"發明公開","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202019562A/zh"},{"no":"TW202019829A","title":"富含礦物元素之飲水機","date":"2018-11-23","cc":"TW","type":"發明公開","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202019829A/zh"},{"no":"TWI704322B","title":"負離子空氣淨化器","date":"2018-11-23","cc":"TW","type":"發明核准","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI704322B/zh"},{"no":"TW202034761A","title":"菇類環保液體培養方法","date":"2019-03-20","cc":"TW","type":"發明公開","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202034761A/zh"},{"no":"TWI691264B","title":"菇類環保液體培養方法","date":"2019-03-20","cc":"TW","type":"發明核准","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI691264B/zh"},{"no":"JP2022535464A","title":"氫微氣泡產生方法及裝置","date":"2019-05-24","cc":"JP","type":"特許公開","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/JP2022535464A/zh"},{"no":"TW202102291A","title":"超臨界萃取系統","date":"2019-07-12","cc":"TW","type":"發明公開","field":"extract","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202102291A/zh"},{"no":"TWM585652U","title":"超臨界萃取系統","date":"2019-07-12","cc":"TW","type":"新型","field":"extract","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM585652U/zh"},{"no":"TWM585829U","title":"超臨界發電系統","date":"2019-07-12","cc":"TW","type":"新型","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM585829U/zh"},{"no":"TW202102767A","title":"超臨界發電系統","date":"2019-07-12","cc":"TW","type":"發明公開","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202102767A/zh"},{"no":"TWM588017U","title":"工業化複合超臨界萃取系統","date":"2019-07-12","cc":"TW","type":"新型","field":"extract","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM588017U/zh"},{"no":"TW202102290A","title":"工業化複合超臨界萃取系統","date":"2019-07-12","cc":"TW","type":"發明公開","field":"extract","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202102290A/zh"},{"no":"TWI690358B","title":"工業化複合超臨界萃取系統","date":"2019-07-12","cc":"TW","type":"發明核准","field":"extract","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI690358B/zh"},{"no":"JP3223674U","title":"超臨界萃取結構","date":"2019-08-09","cc":"JP","type":"實用新案","field":"extract","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/JP3223674U/zh"},{"no":"JP3223710U","title":"超臨界發電結構","date":"2019-08-16","cc":"JP","type":"實用新案","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/JP3223710U/zh"},{"no":"TWM587216U","title":"無動力揚水發電裝置","date":"2019-08-22","cc":"TW","type":"新型","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM587216U/zh"},{"no":"TW202108876A","title":"無動力揚水發電裝置","date":"2019-08-22","cc":"TW","type":"發明公開","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202108876A/zh"},{"no":"TW202110043A","title":"流體發電閥","date":"2019-08-23","cc":"TW","type":"發明公開","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202110043A/zh"},{"no":"TWI704752B","title":"流體發電閥","date":"2019-08-23","cc":"TW","type":"發明核准","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI704752B/zh"},{"no":"JP3223982U","title":"工業化複合超臨界萃取結構","date":"2019-09-04","cc":"JP","type":"實用新案","field":"extract","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/JP3223982U/zh"},{"no":"JP2022534956A","title":"太陽能發電裝置","date":"2019-09-09","cc":"JP","type":"特許公開","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/JP2022534956A/zh"},{"no":"JP7210777B2","title":"太陽能發電裝置","date":"2019-09-09","cc":"JP","type":"特許","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/JP7210777B2/zh"},{"no":"TWI697201B","title":"太陽能發電裝置","date":"2019-09-12","cc":"TW","type":"發明核准","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI697201B/zh"},{"no":"TWM590331U","title":"太陽能發電裝置","date":"2019-09-12","cc":"TW","type":"新型","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM590331U/zh"},{"no":"TW202112052A","title":"太陽能發電裝置","date":"2019-09-12","cc":"TW","type":"發明公開","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202112052A/zh"},{"no":"TWM598342U","title":"流力發電裝置","date":"2019-10-07","cc":"TW","type":"新型","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM598342U/zh"},{"no":"TW202115310A","title":"流力發電裝置","date":"2019-10-07","cc":"TW","type":"發明公開","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202115310A/zh"},{"no":"TWM605468U","title":"抗菌裝置","date":"2020-02-24","cc":"TW","type":"新型","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM605468U/zh"},{"no":"TW202131934A","title":"含超微氣泡之抗菌液及其製法","date":"2020-02-24","cc":"TW","type":"發明公開","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202131934A/zh"},{"no":"TWM600197U","title":"可控式噴頭裝置","date":"2020-04-17","cc":"TW","type":"新型","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM600197U/zh"},{"no":"TWM600300U","title":"活性金屬殺菌體","date":"2020-04-17","cc":"TW","type":"新型","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM600300U/zh"},{"no":"TWM598306U","title":"殺菌供水裝置","date":"2020-04-17","cc":"TW","type":"新型","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM598306U/zh"},{"no":"TWM601107U","title":"臭氧水供應裝置","date":"2020-04-17","cc":"TW","type":"新型","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM601107U/zh"},{"no":"TWI727750B","title":"殺菌供水裝置","date":"2020-04-17","cc":"TW","type":"發明核准","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI727750B/zh"},{"no":"TW202140146A","title":"可控式噴頭裝置","date":"2020-04-17","cc":"TW","type":"發明公開","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202140146A/zh"},{"no":"TW202140388A","title":"活性金屬殺菌體","date":"2020-04-17","cc":"TW","type":"發明公開","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202140388A/zh"},{"no":"TW202140385A","title":"殺菌供水裝置","date":"2020-04-17","cc":"TW","type":"發明公開","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202140385A/zh"},{"no":"TW202140133A","title":"臭氧水供應裝置","date":"2020-04-17","cc":"TW","type":"發明公開","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202140133A/zh"},{"no":"TWM598565U","title":"磁浮流體循環發電裝置","date":"2020-04-21","cc":"TW","type":"新型","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM598565U/zh"},{"no":"TWM598566U","title":"磁浮流體發電機","date":"2020-04-21","cc":"TW","type":"新型","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM598566U/zh"},{"no":"TW202140922A","title":"磁浮流體循環發電裝置","date":"2020-04-21","cc":"TW","type":"發明公開","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202140922A/zh"},{"no":"TW202140921A","title":"臥式葉輪循環發電裝置","date":"2020-04-21","cc":"TW","type":"發明公開","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202140921A/zh"},{"no":"TW202141896A","title":"磁浮流體發電機","date":"2020-04-21","cc":"TW","type":"發明公開","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202141896A/zh"},{"no":"TWM598341U","title":"臥式群組葉輪循環發電裝置","date":"2020-04-21","cc":"TW","type":"新型","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM598341U/zh"},{"no":"TWM600127U","title":"衛浴用水殺菌器","date":"2020-06-12","cc":"TW","type":"新型","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM600127U/zh"},{"no":"TWM601281U","title":"直立式水力發電裝置","date":"2020-06-12","cc":"TW","type":"新型","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM601281U/zh"},{"no":"TW202146756A","title":"直立式水力發電裝置","date":"2020-06-12","cc":"TW","type":"發明公開","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202146756A/zh"},{"no":"TW202146060A","title":"衛浴用水殺菌器","date":"2020-06-12","cc":"TW","type":"發明公開","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202146060A/zh"},{"no":"TWM602797U","title":"複合養殖系統","date":"2020-07-21","cc":"TW","type":"新型","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM602797U/zh"},{"no":"TWM601806U","title":"複合液體溫控系統","date":"2020-07-21","cc":"TW","type":"新型","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM601806U/zh"},{"no":"TWI731755B","title":"複合養殖系統","date":"2020-07-21","cc":"TW","type":"發明核准","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI731755B/zh"},{"no":"TW202203756A","title":"複合養殖系統","date":"2020-07-21","cc":"TW","type":"發明公開","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202203756A/zh"},{"no":"TW202204835A","title":"複合液體溫控系統","date":"2020-07-21","cc":"TW","type":"發明公開","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202204835A/zh"},{"no":"TWM618826U","title":"醫療口罩再生裝置","date":"2021-02-09","cc":"TW","type":"新型","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM618826U/zh"},{"no":"TW202231312A","title":"醫療口罩再生裝置","date":"2021-02-09","cc":"TW","type":"發明公開","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202231312A/zh"},{"no":"TWI738624B","title":"農業養殖循環系統","date":"2021-03-05","cc":"TW","type":"發明核准","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI738624B/zh"},{"no":"TW202234990A","title":"農業養殖循環系統","date":"2021-03-05","cc":"TW","type":"發明公開","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202234990A/zh"},{"no":"TWI738623B","title":"養殖循環溫控系統","date":"2021-03-05","cc":"TW","type":"發明核准","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI738623B/zh"},{"no":"TW202234992A","title":"養殖循環溫控系統","date":"2021-03-05","cc":"TW","type":"發明公開","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202234992A/zh"},{"no":"TW202237971A","title":"自循環抽蓄水力發電系統","date":"2021-03-18","cc":"TW","type":"發明公開","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202237971A/zh"},{"no":"TWI780632B","title":"水產循環養殖系統","date":"2021-03-18","cc":"TW","type":"發明核准","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI780632B/zh"},{"no":"TW202236957A","title":"水產循環養殖系統","date":"2021-03-18","cc":"TW","type":"發明公開","field":"agri","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202236957A/zh"},{"no":"TW202244386A","title":"增壓水力發電系統","date":"2021-05-14","cc":"TW","type":"發明公開","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202244386A/zh"},{"no":"TWM618926U","title":"增壓水力發電裝置","date":"2021-05-14","cc":"TW","type":"新型","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM618926U/zh"},{"no":"TWI773426B","title":"海水分離系統","date":"2021-07-09","cc":"TW","type":"發明核准","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI773426B/zh"},{"no":"TW202302469A","title":"海水分離系統","date":"2021-07-09","cc":"TW","type":"發明公開","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202302469A/zh"},{"no":"TWM619154U","title":"海水分離系統","date":"2021-07-09","cc":"TW","type":"新型","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM619154U/zh"},{"no":"TWI809591B","title":"海淡水分離裝置","date":"2021-12-08","cc":"TW","type":"發明核准","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI809591B/zh"},{"no":"TW202322880A","title":"海淡水分離裝置","date":"2021-12-08","cc":"TW","type":"發明公開","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202322880A/zh"},{"no":"TWM626858U","title":"海淡水分離裝置","date":"2021-12-08","cc":"TW","type":"新型","field":"water","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM626858U/zh"},{"no":"TWM627026U","title":"電弧油煙淨化裝置","date":"2022-01-07","cc":"TW","type":"新型","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM627026U/zh"},{"no":"TWI797950B","title":"電弧油煙淨化裝置","date":"2022-01-07","cc":"TW","type":"發明核准","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI797950B/zh"},{"no":"TW202328598A","title":"電弧油煙淨化裝置","date":"2022-01-07","cc":"TW","type":"發明公開","field":"clean","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202328598A/zh"},{"no":"TWM633995U","title":"太陽能效能提升系統","date":"2022-05-25","cc":"TW","type":"新型","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM633995U/zh"},{"no":"TWI827067B","title":"太陽能效能提升系統","date":"2022-05-25","cc":"TW","type":"發明核准","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWI827067B/zh"},{"no":"TW202347953A","title":"太陽能效能提升系統","date":"2022-05-25","cc":"TW","type":"發明公開","field":"solar","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202347953A/zh"},{"no":"TWM636371U","title":"雙源增益發電設備","date":"2022-07-25","cc":"TW","type":"新型","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TWM636371U/zh"},{"no":"TW202405302A","title":"雙源增益發電設備","date":"2022-07-25","cc":"TW","type":"發明公開","field":"power","owner":"四季洋圃生物機電股份有限公司","url":"https://patents.google.com/patent/TW202405302A/zh"},{"no":"TWI840914B","title":"綠能複合自循環發電系統","date":"2022-08-12","cc":"TW","type":"發明核准","field":"power","owner":"四季洋圃能源科技股份有限公司","url":"https://patents.google.com/patent/TWI840914B/zh"},{"no":"TW202408149A","title":"綠能複合自循環發電系統","date":"2022-08-12","cc":"TW","type":"發明公開","field":"power","owner":"四季洋圃能源科技股份有限公司","url":"https://patents.google.com/patent/TW202408149A/zh"},{"no":"TWM638172U","title":"綠能複合自循環發電系統","date":"2022-08-12","cc":"TW","type":"新型","field":"power","owner":"四季洋圃能源科技股份有限公司","url":"https://patents.google.com/patent/TWM638172U/zh"},{"no":"JP7562611B2","title":"太陽能效能提升系統","date":"2022-08-22","cc":"JP","type":"特許","field":"solar","owner":"四季洋圃能源科技股份有限公司","url":"https://patents.google.com/patent/JP7562611B2/zh"},{"no":"JP2024029696A","title":"太陽能效能提升系統","date":"2022-08-22","cc":"JP","type":"特許公開","field":"solar","owner":"四季洋圃能源科技股份有限公司","url":"https://patents.google.com/patent/JP2024029696A/zh"},{"no":"TWI815648B","title":"太陽能發電增效管理系統","date":"2022-09-08","cc":"TW","type":"發明核准","field":"solar","owner":"四季洋圃能源科技股份有限公司","url":"https://patents.google.com/patent/TWI815648B/zh"},{"no":"TW202412459A","title":"太陽能發電增效管理系統","date":"2022-09-08","cc":"TW","type":"發明公開","field":"solar","owner":"四季洋圃能源科技股份有限公司","url":"https://patents.google.com/patent/TW202412459A/zh"},{"no":"TW202411576A","title":"追日式太陽能發電裝置及其太陽能板","date":"2022-09-08","cc":"TW","type":"發明公開","field":"solar","owner":"四季洋圃能源科技股份有限公司","url":"https://patents.google.com/patent/TW202411576A/zh"},{"no":"TW202420728A","title":"太陽能發電增效系統","date":"2022-11-08","cc":"TW","type":"發明公開","field":"solar","owner":"四季洋圃能源科技股份有限公司","url":"https://patents.google.com/patent/TW202420728A/zh"},{"no":"TWM643786U","title":"食品處理機","date":"2023-03-17","cc":"TW","type":"新型","field":"food","owner":"四季農業高科技股份有限公司","url":"https://patents.google.com/patent/TWM643786U/zh"},{"no":"TW202438830A","title":"食品處理機","date":"2023-03-17","cc":"TW","type":"發明公開","field":"food","owner":"四季農業高科技股份有限公司","url":"https://patents.google.com/patent/TW202438830A/zh"},{"no":"TW202443089A","title":"食品處理機","date":"2023-04-12","cc":"TW","type":"發明公開","field":"food","owner":"四季農業高科技股份有限公司","url":"https://patents.google.com/patent/TW202443089A/zh"},{"no":"TWM646000U","title":"食品處理機（石墨烯鋼冷卻腔）","date":"2023-04-12","cc":"TW","type":"新型","field":"food","owner":"四季農業高科技股份有限公司","url":"https://patents.google.com/patent/TWM646000U/zh"},{"no":"TWI841384B","title":"綠能農業園區配置系統","date":"2023-05-12","cc":"TW","type":"發明核准","field":"agri","owner":"四季農業高科技股份有限公司","url":"https://patents.google.com/patent/TWI841384B/zh"},{"no":"TW202444239A","title":"綠能農業園區配置系統","date":"2023-05-12","cc":"TW","type":"發明公開","field":"agri","owner":"四季農業高科技股份有限公司","url":"https://patents.google.com/patent/TW202444239A/zh"},{"no":"JP3243310U","title":"食品處理設備","date":"2023-06-20","cc":"JP","type":"實用新案","field":"food","owner":"四季農業高科技股份有限公司","url":"https://patents.google.com/patent/JP3243310U/zh"},{"no":"TWM652499U","title":"太陽能電池電力管理器","date":"2023-07-14","cc":"TW","type":"新型","field":"solar","owner":"四季洋圃能源科技股份有限公司","url":"https://patents.google.com/patent/TWM652499U/zh"},{"no":"TW202503462A","title":"太陽能電池電力管理器","date":"2023-07-14","cc":"TW","type":"發明公開","field":"solar","owner":"四季洋圃能源科技股份有限公司","url":"https://patents.google.com/patent/TW202503462A/zh"},{"no":"JP3245574U","title":"綠能農場配置系統","date":"2023-08-17","cc":"JP","type":"實用新案","field":"agri","owner":"四季農業高科技股份有限公司","url":"https://patents.google.com/patent/JP3245574U/zh"},{"no":"TW202518835A","title":"儲能管理裝置","date":"2023-10-17","cc":"TW","type":"發明公開","field":"solar","owner":"四季洋圃能源科技股份有限公司","url":"https://patents.google.com/patent/TW202518835A/zh"},{"no":"TWM653469U","title":"多功能電力管理系統","date":"2023-10-17","cc":"TW","type":"新型","field":"solar","owner":"四季洋圃能源科技股份有限公司","url":"https://patents.google.com/patent/TWM653469U/zh"},{"no":"TWM651928U","title":"儲電管理裝置","date":"2023-10-17","cc":"TW","type":"新型","field":"solar","owner":"四季洋圃能源科技股份有限公司","url":"https://patents.google.com/patent/TWM651928U/zh"},{"no":"TWM661478U","title":"可見光增益膜（含石墨烯）","date":"2024-02-22","cc":"TW","type":"新型","field":"solar","owner":"四季洋圃能源科技股份有限公司","url":"https://patents.google.com/patent/TWM661478U/zh"},{"no":"TW202534352A","title":"可見光增益膜（含石墨烯）","date":"2024-02-22","cc":"TW","type":"發明公開","field":"solar","owner":"四季洋圃能源科技股份有限公司","url":"https://patents.google.com/patent/TW202534352A/zh"},{"no":"TW202537190A","title":"降低能耗之電力管理系統及方法","date":"2024-03-04","cc":"TW","type":"發明公開","field":"solar","owner":"四季洋圃能源科技股份有限公司","url":"https://patents.google.com/patent/TW202537190A/zh"}];
+
+/* nav */
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>40);onScroll();addEventListener('scroll',onScroll,{passive:true});
+
+/* count-up */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el){
+  const t=+el.dataset.n,d=+(el.dataset.d||0),pre=el.dataset.pre||'',sep=el.dataset.sep;
+  const tail=el.querySelector('u')?el.querySelector('u').outerHTML:'';
+  const fmt=v=>pre+(sep?Math.round(v).toLocaleString('en-US'):v.toFixed(d))+tail;
+  if(RM){el.innerHTML=fmt(t);return}
+  let s;const step=ts=>{s??=ts;const p=Math.min((ts-s)/1700,1);el.innerHTML=fmt(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+}
+/* price bars */
+function bars(root){root.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');root.querySelectorAll('.amt').forEach(a=>a.style.left=`min(${a.dataset.l}%, calc(100% - 13em))`)}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
+  el.querySelectorAll('[data-n]').forEach(countUp);
+  if(el.id==='price')bars(el);
+  io.unobserve(el);
+}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* graphene sieve simulation */
+(()=>{
+  const c=document.getElementById('sieve'),x=c.getContext('2d'),cnt=document.getElementById('cnt');
+  let W,H,dpr,P=[],trapped=0,run=false;
+  const ICE='79,195,232',GOLD='200,169,106';
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  const memY=()=>H*.55;
+  function spawn(){const d=Math.random()<.22;return{x:Math.random()*W,y:-10,vy:d?.9+Math.random()*.4:1.6+Math.random()*1.2,vx:(Math.random()-.5)*.3,d,stuck:false,life:0}}
+  function lattice(){
+    const s=11,h=s*Math.sqrt(3),y0=memY();
+    x.strokeStyle='rgba(159,220,240,.35)';x.lineWidth=1;
+    for(let r=0;r<3;r++)for(let col=-1;col<W/(s*3)+1;col++){
+      const cx=col*s*3+(r%2?s*1.5:0),cy=y0+r*h/2;x.beginPath();
+      for(let i=0;i<=6;i++){const a=Math.PI/3*i;x.lineTo(cx+s*Math.cos(a),cy+s*Math.sin(a))}x.stroke()}
+    const g=x.createLinearGradient(0,y0-14,0,y0+h+14);g.addColorStop(0,'rgba(79,195,232,0)');g.addColorStop(.5,'rgba(79,195,232,.12)');g.addColorStop(1,'rgba(79,195,232,0)');
+    x.fillStyle=g;x.fillRect(0,y0-14,W,h+28);
+  }
+  function frame(){
+    if(!run)return;
+    x.clearRect(0,0,W,H);lattice();
+    if(P.length<90&&Math.random()<.5)P.push(spawn());
+    const y0=memY();
+    for(const p of P){
+      p.life++;
+      if(!p.stuck){p.x+=p.vx;p.y+=p.vy;
+        if(p.d&&p.y>=y0-6){p.y=y0-6-Math.random()*4;p.stuck=true;trapped++}}
+      const r=p.d?3.6:2.1,col=p.d?GOLD:ICE;
+      if(!p.d){x.strokeStyle=`rgba(${col},.35)`;x.lineWidth=1.2;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*8,p.y-p.vy*8);x.stroke()}
+      x.fillStyle=`rgba(${col},${p.stuck?.95:.85})`;x.beginPath();x.arc(p.x,p.y,r,0,7);x.fill();
+      if(p.stuck){x.fillStyle=`rgba(${GOLD},.15)`;x.beginPath();x.arc(p.x,p.y,r*2.6,0,7);x.fill()}
+    }
+    P=P.filter(p=>p.y<H+10&&!(p.stuck&&p.life>520));
+    cnt.textContent='D 攔截 '+trapped;
+    requestAnimationFrame(frame);
+  }
+  size();addEventListener('resize',size);
+  if(RM){lattice();return}
+  new IntersectionObserver(([e])=>{const was=run;run=e.isIntersecting;if(run&&!was)requestAnimationFrame(frame)}).observe(c);
+})();
+
+/* patent archive */
+(()=>{
+  const FIELDS={water:['水處理・氫氣泡水','#4FC3E8'],agri:['智慧農業・養殖','#7fbf8e'],solar:['太陽能・節能','#C8A96A'],power:['流體・綠能發電','#8e9fd6'],clean:['殺菌・空氣淨化','#b48cc0'],extract:['超臨界萃取','#d68e7a'],food:['食品機械','#9aa7b4']};
+  const wrap=document.getElementById('ptWrap'),chips=document.getElementById('chips'),q=document.getElementById('q'),fz=document.getElementById('fields'),more=document.getElementById('more');
+  const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  const cnt={};PATENTS.forEach(p=>cnt[p.field]=(cnt[p.field]||0)+1);
+  const order=Object.keys(FIELDS).sort((a,b)=>(cnt[b]||0)-(cnt[a]||0));
+  fz.innerHTML=`<div class="stack" aria-hidden="true">${order.map(k=>`<i style="flex:${cnt[k]};background:${FIELDS[k][1]}"></i>`).join('')}</div><div class="keys" role="group" aria-label="依技術領域篩選">${order.map(k=>`<button type="button" data-f="${k}" aria-pressed="false"><i style="background:${FIELDS[k][1]}"></i>${FIELDS[k][0]} <b>${cnt[k]}</b></button>`).join('')}</div>`;
+  let cc='ALL',fd=null,all=false;const LIMIT=24;
+  chips.innerHTML=[['ALL','全部'],['TW','台灣'],['JP','日本']].map(([c,l])=>`<button type="button" data-c="${c}" aria-pressed="${c==='ALL'}">${l}</button>`).join('');
+  chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cc=b.dataset.c;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+  fz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fd=fd===b.dataset.f?null:b.dataset.f;fz.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===fd));draw()});
+  q.addEventListener('input',draw);
+  more.addEventListener('click',()=>{all=!all;draw()});
+  function draw(){
+    const k=q.value.trim().toLowerCase();
+    const rows=PATENTS.filter(p=>(cc==='ALL'||p.cc===cc)&&(!fd||p.field===fd)&&(!k||(p.title+p.no+p.type).toLowerCase().includes(k))).sort((a,b)=>b.date.localeCompare(a.date)||a.no.localeCompare(b.no));
+    const show=all||k||fd?rows:rows.slice(0,LIMIT);
+    more.parentElement.hidden=!!(k||fd)||rows.length<=LIMIT;
+    more.firstChild.textContent=all?'收合 ':'顯示全部 ';document.getElementById('moreN').textContent=all?'':`(${rows.length})`;
+    wrap.innerHTML=rows.length?`<table class="pt"><thead><tr><th scope="col">優先權日</th><th scope="col">名稱（暫譯）</th><th scope="col" class="f">領域</th><th scope="col">類別</th><th scope="col">文件號碼</th></tr></thead><tbody>${show.map(p=>`<tr><td class="d">${esc(p.date)}</td><td class="t">${esc(p.title)}</td><td class="f"><i style="background:${FIELDS[p.field][1]}"></i>${FIELDS[p.field][0]}</td><td><span class="ty">${esc(p.cc)} · ${esc(p.type)}</span></td><td class="no"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.no)}</a></td></tr>`).join('')}</tbody></table>`
+      :`<div class="empty"><h3>找不到符合的專利</h3><p>換個關鍵字，或取消領域篩選。</p></div>`;
+  }
+  draw();
+})();
+
+/* ===== 線上留資料表單：資料送到「活動報名即時通知」，不用打電話 ===== */
+(function(){
+  var f=document.getElementById('lead'); if(!f) return;
+  var sel=f.querySelector('[name=item]'), msg=f.querySelector('.msg'), btn=f.querySelector('button');
+  document.querySelectorAll('a[data-item]').forEach(function(a){a.addEventListener('click',function(){sel.value=a.dataset.item;});});
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); msg.className='msg'; msg.textContent='';
+    var d={site:'hnv-cc',name:f.name.value.trim(),phone:f.phone.value.trim(),item:sel.value,email:f.email.value.trim(),message:f.message.value.trim(),website:f.website.value};
+    if(!d.name){msg.className='msg err';msg.textContent='請填寫姓名';f.name.focus();return;}
+    if(d.phone.replace(/\D/g,'').length<8){msg.className='msg err';msg.textContent='請填寫正確的電話';f.phone.focus();return;}
+    btn.disabled=true; btn.textContent='送出中…';
+    fetch('/api/works/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json().catch(function(){return {ok:false};});})
+      .then(function(j){
+        if(j.ok){f.innerHTML='<div class="done"><h3>資料已送出</h3><p class="sub" style="margin:0">謝謝您，我們收到了，會盡快與您聯絡。</p></div>';}
+        else{btn.disabled=false;btn.textContent='送出，請與我聯絡';msg.className='msg err';msg.textContent=j.error||'送出失敗，請稍後再試，或直接來電 07-666-5077';}
+      })
+      .catch(function(){btn.disabled=false;btn.textContent='送出，請與我聯絡';msg.className='msg err';msg.textContent='網路不穩，請稍後再試，或直接來電 07-666-5077';});
+  });
+})();
+</script>
+</body>
+</html>
